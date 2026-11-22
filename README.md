@@ -25,6 +25,7 @@ directly.
    ```
 
 2. Transfer the image to the iOS device (via iCloud or similar if downloaded elsewhere).
+
 3. In the iSH app, go to `Settings → Filesystems → Import`, select the minirootfs,
    then choose `Boot From This Filesystem`.
 
