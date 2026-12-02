@@ -27,6 +27,7 @@ ift_alpine_packages:
   #
   - bash # The GNU Bourne Again shell
   - bash-completion # Command-line tab-completion for bash
+  - fish # Modern interactive commandline shell
   - zsh # Very advanced and programmable command interpreter (shell)
   - zsh-completions # Additional completion definitions for Zsh
     # (packaged as a plugin).
@@ -104,6 +105,7 @@ ift_alpine_packages:
   #
   #  Scripting
   #
+  - pipx # Install and Run Python Applications in Isolated Environments
   - py3-pip # Installs both Python3 and all that is needed for pip
   - sqlite # Popular minimal sql engine
 
