@@ -15,5 +15,6 @@
 #  that things might already be in a started state.
 #
 
+# shellcheck disable=SC2114
 rm /run/* -rf
 /usr/local/bin/logger reset-run-dir cleared /run

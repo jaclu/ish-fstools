@@ -1,5 +1,5 @@
 #!/bin/sh
-# shellcheck disable=SC2292 # needed when this is imported into bash script
+# shellcheck disable=SC2292,SC2338 # needed when this is imported into bash script
 #
 # Copyright (c) 2026: Jacob.Lundqvist@gmail.com
 #
@@ -995,8 +995,20 @@ is_yaml_true() {
 #
 # Platform type identifiers
 #
+usu_operating_system() {
+    [ -z "$1" ] && err_msg "usu_operating_system() - no param"
+    [ -n "$usu_cached_os" ] || usu_cached_os=$(uname -o)
+    [ "$usu_cached_os" = "$1" ]
+}
+
+usu_kernel() {
+    [ -z "$1" ] && err_msg "usu_kernel() - no param"
+    [ -n "$usu_cached_kernel" ] || usu_cached_kernel=$(uname -s)
+    [ "$usu_cached_kernel" = "$1" ]
+}
+
 is_linux() { # returns true if kernel is Linux, very broad check
-    [ "$(uname -s)" = "Linux" ]
+    usu_kernel "Linux"
 }
 
 is_linux_native() { # Filters out chrooted and various Linux based derivates
@@ -1008,13 +1020,13 @@ is_linux_native() { # Filters out chrooted and various Linux based derivates
 }
 
 is_macos() {
-    [ "$(uname -s)" = "Darwin" ]
+    usu_kernel "Darwin"
 }
 
 is_android() {
     #  Only used to verify this_is_linux_native
     is_termux && return 1
-    [ "$(uname -o)" = "Android" ]
+    usu_operating_system "Android"
 }
 
 is_ish() {
